@@ -1,9 +1,19 @@
 import "./styles.css";
+import { format } from "date-fns"
+const btnSearch = document.getElementById("btn-submit")
+const inputSearch = document.getElementById("search")
 
-async function location(lugar) {
-    let data = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${lugar}/2025-01-07/`)
-    let dataJson = await data.json();
-    console.log(dataJson)
+function obtainDate() {
+    let date = format(new Date(), "yyyy-MM-dd");
+    return date;
+}
+
+obtainDate()
+
+async function location(lugar, date) {
+    
+    const data = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${lugar}/${date}/`)
+    const dataJson = await data.json();
     console.log(dataJson.days[0].datetime)
     console.log(dataJson.days[0].temp)
     console.log(dataJson.days[0].tempmax)
@@ -16,6 +26,16 @@ async function location(lugar) {
     console.log(dataJson.days[0].windspeed)
 }
 
-location("pitalito")
+btnSearch.addEventListener("click", () => {
+    let value = inputSearch.value;
+    if (value !== "") {
+        let date = obtainDate();
+        let data = location(value, date)
+    }
+})
+
+
+
+//location("pitalito")
 
 
