@@ -1,21 +1,26 @@
 import "./styles.css";
-import { location, obtainDate } from "./data.js";
+import { location, obtainDate, convertData } from "./data.js";
 const btnSearch = document.getElementById("btn-submit")
 const inputSearch = document.getElementById("search")
 import { showdata } from "./UI/start.js";
 
 
-btnSearch.addEventListener("click", () => {
-    let value = inputSearch.value;
-    if (value !== "") {
-        let date = obtainDate();
-        let data = location(value, date).then(re => {
-            const result = re;
-            return result;
-        })
-        showdata(data)
-        inputSearch.value = "";
+btnSearch.addEventListener("click", async () => {
+    try {
+        let value = inputSearch.value;
+        if (value !== "") {
+            let date = obtainDate();
+            let data = await location(value, date)
+            let dataJson = await convertData(data)
+            showdata(dataJson)
+            inputSearch.value = "";
+        }else{
+            throw new Error("nesecitas un lugar")
+        }
+    } catch (error) {
+        alert(error)
     }
+
 })
 
 
