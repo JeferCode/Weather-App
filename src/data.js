@@ -1,9 +1,9 @@
 import { format } from "date-fns"
 
-export async function location(lugar, date) {
+export async function location(lugar, date, metrica) {
 
     try {
-        const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${lugar}/${date}/`
+        const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${lugar}/${date}?unitGroup=${metrica}`
         const data = await fetch(url)
         if (data.ok) {
             return data;
@@ -13,6 +13,17 @@ export async function location(lugar, date) {
     } catch (error) {
         console.error(error)
         throw error;
+    }
+}
+
+//se establecio la funcionalidad de cambio de Celsius a Fahrenheit, falta poner el boton y conectarlo. 
+
+export function metricaDeMedida(boolean) {
+    let metrica = boolean;
+    if (metrica) {
+        return "us"
+    }else{
+        return "uk"
     }
 }
 
