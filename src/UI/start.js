@@ -1,7 +1,8 @@
 const containerContent = document.getElementById("container-content");
+const botonUnidad = document.getElementById("unidad-temperatura");
 
 export async function content(parameter) {
-    let data = await parameter;
+    const data = await parameter;
     const container = document.createElement("section");
     container.innerHTML = `<div class="address">${data.address}</div>
     <div class="temp"> temperatura: ${data.temp}</div>
@@ -17,7 +18,15 @@ export async function content(parameter) {
     containerContent.append(container)
 }
 
+
 export function showdata(data) {
     containerContent.innerHTML = "";
+    content(data);
+}
+
+export function showdataToggle(data, letra) {
+    console.log(letra)
+    containerContent.innerHTML = "";
+    botonUnidad.textContent = `${letra}`
     content(data);
 }

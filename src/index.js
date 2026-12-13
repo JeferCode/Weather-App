@@ -1,28 +1,21 @@
 import "./styles.css";
-import { location, obtainDate, convertData, metricaDeMedida } from "./data.js";
+import "./Unidad.js";
 const btnSearch = document.getElementById("btn-submit")
+import { toggle, botonUnidad } from "./Unidad.js";
+import { data } from "./Search.js";
 const inputSearch = document.getElementById("search")
-import { showdata } from "./UI/start.js";
+import { showdataToggle } from "./UI/start.js";
+
 
 
 btnSearch.addEventListener("click", async () => {
-    try {
-        let value = inputSearch.value;
-        if (value !== "") {
-            let metric = metricaDeMedida(false)
-            console.log(metric)
-            let date = obtainDate();
-            let data = await location(value, date, metric)
-            let dataJson = await convertData(data)
-            showdata(dataJson)
-            inputSearch.value = "";
-        }else{
-            throw new Error("nesecitas un lugar")
-        }
-    } catch (error) {
-        alert(error)
-    }
-
+    data(inputSearch.value, botonUnidad.dataset.actual);
 })
+
+botonUnidad.addEventListener("click", ()=>{
+    toggle();
+    data(inputSearch.value, botonUnidad.dataset.actual);
+})
+
 
 

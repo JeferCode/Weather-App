@@ -20,10 +20,10 @@ export async function location(lugar, date, metrica) {
 
 export function metricaDeMedida(boolean) {
     let metrica = boolean;
-    if (metrica) {
-        return "us"
+    if (metrica === "true") {
+        return {location: "us", letra: "F"}
     }else{
-        return "uk"
+        return {location: "uk", letra: "C"}
     }
 }
 
