@@ -5,6 +5,7 @@ import { toggle, botonUnidad } from "./Unidad.js";
 import { data } from "./Search.js";
 const inputSearch = document.getElementById("search")
 import { showdataToggle } from "./UI/start.js";
+import "./UI/img.js";
 
 
 

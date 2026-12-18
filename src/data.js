@@ -16,8 +16,6 @@ export async function location(lugar, date, metrica) {
     }
 }
 
-//se establecio la funcionalidad de cambio de Celsius a Fahrenheit, falta poner el boton y conectarlo. 
-
 export function metricaDeMedida(boolean) {
     let metrica = boolean;
     if (metrica === "true") {
