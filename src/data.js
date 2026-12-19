@@ -27,7 +27,6 @@ export function metricaDeMedida(boolean) {
 
 export async function convertData(data) {
     const dataJson = await data.json();
-    console.log(dataJson)
     let address = dataJson.address;
     let temp = dataJson.days[0].temp;
     let tempmax = dataJson.days[0].tempmax;

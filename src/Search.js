@@ -1,5 +1,6 @@
 import { location, obtainDate, convertData, metricaDeMedida } from "./data.js";
 import { showdataToggle } from "./UI/start.js";
+import { obtainImg } from "./UI/img.js";
 
 export async function data(busqueda, metric) {
     try {
@@ -7,6 +8,7 @@ export async function data(busqueda, metric) {
         if (value !== "") {
             let dat = await Search(value, busqueda, metric);
             showdataToggle(dat.dataJson, dat.metrica.letra)
+            obtainImg(dat.dataJson.icon)
         } else {
             throw new Error("nesecitas un lugar")
         }

@@ -10,7 +10,7 @@ import "./UI/img.js";
 
 
 btnSearch.addEventListener("click", async () => {
-    data(inputSearch.value, botonUnidad.dataset.actual);
+    let datos  = await data(inputSearch.value, botonUnidad.dataset.actual);
 })
 
 botonUnidad.addEventListener("click", ()=>{
