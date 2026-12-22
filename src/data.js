@@ -1,8 +1,13 @@
 import { format } from "date-fns"
+const carga = document.getElementById("carga");
+
+// falta poner una funcion para que los datos de una segunda busqueda seguida,
+// borre los ddatos del primero apenas empieza la busqueda o talvez solo cuando la segunda busqueda sea un error?.
 
 export async function location(lugar, date, metrica) {
 
     try {
+        carga.classList.remove("invisible")
         const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${lugar}/${date}?unitGroup=${metrica}`
         const data = await fetch(url)
         if (data.ok) {
@@ -13,6 +18,8 @@ export async function location(lugar, date, metrica) {
     } catch (error) {
         console.error(error)
         throw error;
+    }finally{
+        carga.classList.add("invisible")
     }
 }
 

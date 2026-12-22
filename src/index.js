@@ -1,6 +1,6 @@
 import "./styles.css";
 import "./Unidad.js";
-const btnSearch = document.getElementById("btn-submit")
+const formBusqueda = document.getElementById("form-busqueda")
 import { toggle, botonUnidad } from "./Unidad.js";
 import { data } from "./Search.js";
 const inputSearch = document.getElementById("search")
@@ -9,7 +9,8 @@ import "./UI/img.js";
 
 
 
-btnSearch.addEventListener("click", async () => {
+formBusqueda.addEventListener("submit", async (event) => {
+    event.preventDefault()
     let datos  = await data(inputSearch.value, botonUnidad.dataset.actual);
 })
 
