@@ -1,3 +1,17 @@
 .invisible{
     display: none;
 }
+body{
+    background-color: rgb(152, 206, 238);
+}
+
+#container-content section{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+
+#constainer{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}

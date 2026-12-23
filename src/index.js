@@ -12,6 +12,7 @@ import "./UI/img.js";
 formBusqueda.addEventListener("submit", async (event) => {
     event.preventDefault()
     let datos  = await data(inputSearch.value, botonUnidad.dataset.actual);
+    inputSearch.value = "";
 })
 
 botonUnidad.addEventListener("click", ()=>{
