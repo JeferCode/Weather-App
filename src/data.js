@@ -1,8 +1,6 @@
 import { format } from "date-fns"
 const carga = document.getElementById("carga");
 
-// falta poner una funcion para que los datos de una segunda busqueda seguida,
-// borre los ddatos del primero apenas empieza la busqueda o talvez solo cuando la segunda busqueda sea un error?.
 
 export async function location(lugar, date, metrica) {
 
@@ -25,7 +23,7 @@ export async function location(lugar, date, metrica) {
 
 export function metricaDeMedida(boolean) {
     let metrica = boolean;
-    if (metrica === "true") {
+    if (metrica === true) {
         return {location: "us", letra: "F"}
     }else{
         return {location: "uk", letra: "C"}

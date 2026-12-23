@@ -1,10 +1,12 @@
 const containerContent = document.getElementById("container-content");
 const botonUnidad = document.getElementById("unidad-temperatura");
 
-export async function content(parameter) {
+export async function content(parameter, imagen) {
     const data = await parameter;
+    const img = await imagen;
+    console.log(img)
     const container = document.createElement("section");
-    container.innerHTML = `<div class="address">${data.address}</div>
+    container.innerHTML = `<div class="address"><h2 class="lugar">${data.address}</h2> <img id="img" src="${img}" width="100px"></div>
     <div class="temp"> temperatura: ${data.temp}</div>
     <div class="tempmax">temperatura maxima: ${data.tempmax}</div>
     <div class="tempmin">temperatura minima: ${data.tempmin}</div>
@@ -24,9 +26,13 @@ export function showdata(data) {
     content(data);
 }
 
-export function showdataToggle(data, letra) {
+export function showdataToggle(data, letra, imagen) {
     console.log(letra)
     containerContent.innerHTML = "";
     botonUnidad.textContent = `${letra}`
-    content(data);
+    content(data, imagen);
+}
+
+export function showLeter(letra) {
+    botonUnidad.textContent = `${letra}`
 }
