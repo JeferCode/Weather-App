@@ -2,11 +2,11 @@ import { format } from "date-fns"
 const carga = document.getElementById("carga");
 
 
-export async function location(lugar, date, metrica) {
+export async function location(lugar, metrica) {
 
     try {
         carga.classList.remove("invisible")
-        const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${lugar}/${date}?unitGroup=${metrica}`
+        const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${lugar}?unitGroup=${metrica}`
         const data = await fetch(url)
         if (data.ok) {
             return data;
@@ -32,21 +32,16 @@ export function metricaDeMedida(boolean) {
 
 export async function convertData(data) {
     const dataJson = await data.json();
+    console.log(dataJson)
     let address = dataJson.address;
-    let temp = dataJson.days[0].temp;
-    let tempmax = dataJson.days[0].tempmax;
-    let tempmin = dataJson.days[0].tempmin;
-    let feelslike = dataJson.days[0].feelslike;
-    let precipprob = dataJson.days[0].precipprob;
-    let humidity = dataJson.days[0].humidity;
-    let conditions = dataJson.days[0].conditions;
-    let icon = dataJson.days[0].icon;
-    let windspeed = dataJson.days[0].windspeed;
-    return { address, temp, tempmax, tempmin, feelslike, precipprob, humidity, conditions, icon, windspeed };
+    let temp = dataJson.currentConditions.temp;
+    let feelslike = dataJson.currentConditions.feelslike;
+    let conditions = dataJson.currentConditions.conditions;
+    let icon = dataJson.currentConditions.icon;
+    let humidity = dataJson.currentConditions.humidity;
+    let windspeed = dataJson.currentConditions.windspeed;
+    let precipprob = dataJson.currentConditions.precipprob;
+    return { address, temp, feelslike, conditions, icon, humidity, windspeed, precipprob };
 }
 
 
-export function obtainDate() {
-    let date = format(new Date(), "yyyy-MM-dd");
-    return date;
-}

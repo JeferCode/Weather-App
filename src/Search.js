@@ -1,4 +1,4 @@
-import { location, obtainDate, convertData, metricaDeMedida } from "./data.js";
+import { location, convertData, metricaDeMedida } from "./data.js";
 import { showdataToggle } from "./UI/start.js";
 import { obtainImg } from "./UI/img.js";
 
@@ -20,8 +20,7 @@ export async function data(lugar, metric) {
 
 async function Search(value, metric) {
     let metrica = metricaDeMedida(metric)
-    let date = obtainDate();
-    let data = await location(value, date, metrica.location)
+    let data = await location(value, metrica.location)
     let dataJson = await convertData(data)
     return {dataJson, metrica};
 }

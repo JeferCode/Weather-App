@@ -6,17 +6,29 @@ body{
 }
 
 #container-content section{
+    margin-top: 10px;
+    height: 89vh;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
+    border: 2px solid blue;
+    gap: 10px;
 }
 
-
-#constainer{
+.address{
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-column: 1/4;
+    background-color: rgba(255, 255, 255, 0.738);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
-#address{
-    display: grid;
-    grid-template-areas: 1/2;
+.container-carga{
+    height: 80vh;
+}
+
+#carga{
+    text-align: center;
+    padding-top: 100px;
+    font-size: 25px;
 }

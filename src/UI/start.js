@@ -6,16 +6,14 @@ export async function content(parameter, imagen) {
     const img = await imagen;
     console.log(img)
     const container = document.createElement("section");
-    container.innerHTML = `<div class="address"><h2 class="lugar">${data.address}</h2> <img id="img" src="${img}" width="100px"></div>
-    <div class="temp"> temperatura: ${data.temp}</div>
-    <div class="tempmax">temperatura maxima: ${data.tempmax}</div>
-    <div class="tempmin">temperatura minima: ${data.tempmin}</div>
-    <div class="feelslike">sensacion termica: ${data.feelslike}</div>
-    <div class="precipprob">probavilidad de precipitacion: ${data.precipprob}</div>
-    <div class="humidity">humedad: ${data.humidity}</div>
-    <div class="conditions">condiciones: ${data.conditions}</div>
-    <div class="icon">${data.icon}</div>
-    <div class="windspeed">velicidad del viento: ${data.windspeed}</div>`
+    container.innerHTML = `<div class="address"><h2 class="lugar">${data.address}</h2>
+    <div class="temp"> temperatura: ${data.temp}
+    <div class="feelslike">	Sensación térmica: ${data.feelslike}</div>
+    <div class="conditions">condiciones: ${data.conditions}</div></div> 
+    <div class="img"><img id="img" src="${img}" width="250px"></div></div></div>
+    <div class="humidity">humedad: ${data.humidity}</div></div>
+    <div class="windspeed">velicidad del viento: ${data.windspeed}</div>
+    <div class="precipprob">probavilidad de precipitacion: ${data.precipprob}</div>`
 
     containerContent.append(container)
 }
